@@ -1,0 +1,72 @@
+git --version
+sudo apt update
+sudo apt install git -y
+git --version
+
+git config --global user.name "g-mathew-2408"
+git config --global user.email "mathewgm6@gmail.com"
+git config --global --list
+
+mkdir git-flow-practical
+cd git-flow-practical
+pwd
+echo "# Git Flow Practical" > README.md
+ls
+git init -b main
+git branch
+git add README.md
+git commit -m "Initial commit: create project README"
+git switch -c develop
+git branch
+git switch -c feature/login
+git branch
+
+nano login.py
+def login():
+    print("User login successful")
+
+login()
+
+ls
+git status
+git add login.py
+git commit -m "Add login functionality"
+git switch develop
+git merge --no-ff feature/login -m "Merge login feature into develop"
+
+ls
+git branch
+git log --oneline --graph --all
+git switch main
+git merge --no-ff develop -m "Merge develop into main"
+git log --oneline --graph --all
+
+
+STEP 12 – PUSH YOUR REPOSITORY TO GITHUB (OPTIONAL)
+If you also want to upload this repository to GitHub:
+1. Open GitHub – Create a new repository.
+2. Repository name: git-flow-practical.
+3. Select Public or Private.
+4. Do not initialize another README.
+5. Click Create repository.
+
+
+git remote add origin https://github.com/g-mathew-2408/git-flow-practical.git
+
+git push -u origin main
+git push -u origin develop
+git push -u origin feature/login
+
+
+
+
+
+
+
+
+
+
+
+
+
+
